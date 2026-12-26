@@ -166,7 +166,7 @@ They can be executed in **Kibana → Dev Tools → Console**.
 ### 1. Clone or Download the Project
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/nausheenali02/ELK-Server-Log-Analytics
 cd ELK_Server_Log_Analytics
 ```
 
