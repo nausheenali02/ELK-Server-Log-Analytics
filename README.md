@@ -190,13 +190,13 @@ They can be executed in **Kibana → Dev Tools → Console**.
 ### 1. Clone the Repository
 
 ```bash
-<<<<<<< HEAD
+
 git clone https://github.com/nausheenali02/ELK-Server-Log-Analytics
 cd ELK_Server_Log_Analytics
 =======
 git clone https://github.com/nausheenali02/ELK-Server-Log-Analytics.git
 cd ELK-Server-Log-Analytics
->>>>>>> 96288f8 (Update README and project report with dashboard export)
+
 ```
 
 ### 2. Generate the Dataset
