@@ -1,0 +1,135 @@
+{
+    "project": "ELK Server Log Analytics",
+    "index": "server-logs",
+    "queries": [
+      {
+        "name": "Total Server Logs",
+        "description": "Count all server log records",
+        "request": "GET server-logs/_count"
+      },
+      {
+        "name": "Successful Requests (2xx)",
+        "description": "Count successful HTTP responses",
+        "request": "GET server-logs/_count",
+        "body": {
+          "query": {
+            "range": {
+              "status_code": {
+                "gte": 200,
+                "lt": 300
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Client Errors (4xx)",
+        "description": "Count client error responses",
+        "request": "GET server-logs/_count",
+        "body": {
+          "query": {
+            "range": {
+              "status_code": {
+                "gte": 400,
+                "lt": 500
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Server Errors (5xx)",
+        "description": "Count server error responses",
+        "request": "GET server-logs/_count",
+        "body": {
+          "query": {
+            "range": {
+              "status_code": {
+                "gte": 500,
+                "lt": 600
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Average Response Time",
+        "description": "Calculate average server response time in milliseconds",
+        "request": "GET server-logs/_search",
+        "body": {
+          "size": 0,
+          "aggs": {
+            "average_response_time": {
+              "avg": {
+                "field": "response_time_ms"
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Top 10 Client IP Addresses",
+        "description": "Find IP addresses generating the most requests",
+        "request": "GET server-logs/_search",
+        "body": {
+          "size": 0,
+          "aggs": {
+            "top_ip_addresses": {
+              "terms": {
+                "field": "ip_address.keyword",
+                "size": 10
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Top 10 Endpoints",
+        "description": "Find the most frequently accessed endpoints",
+        "request": "GET server-logs/_search",
+        "body": {
+          "size": 0,
+          "aggs": {
+            "top_endpoints": {
+              "terms": {
+                "field": "endpoint.keyword",
+                "size": 10
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Requests by HTTP Method",
+        "description": "Group requests by HTTP method",
+        "request": "GET server-logs/_search",
+        "body": {
+          "size": 0,
+          "aggs": {
+            "requests_by_method": {
+              "terms": {
+                "field": "method.keyword",
+                "size": 10
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Requests by Environment",
+        "description": "Group requests by deployment environment",
+        "request": "GET server-logs/_search",
+        "body": {
+          "size": 0,
+          "aggs": {
+            "requests_by_environment": {
+              "terms": {
+                "field": "environment.keyword",
+                "size": 10
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
