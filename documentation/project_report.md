@@ -1,4 +1,7 @@
+
 # ELK Server Log Analytics — Project Report
+
+**GitHub Repository:** [ELK Server Log Analytics](https://github.com/nausheenali02/ELK-Server-Log-Analytics)
 
 ## 1. Introduction
 
@@ -20,6 +23,7 @@ The main objectives are:
 - Monitor HTTP response codes and server response times.
 - Identify frequently accessed endpoints and client IP addresses.
 - Analyze traffic across HTTP methods and deployment environments.
+- Export the Kibana dashboard configuration so it can be imported into another compatible Kibana environment.
 
 ## 3. Technologies Used
 
@@ -31,6 +35,7 @@ The main objectives are:
 | Kibana | 8.17.4 | Data exploration and visualization |
 | Docker | Docker Compose | Containerized ELK deployment |
 | JSON | JSON format | Dataset and query configuration |
+| NDJSON | Kibana saved-object export | Dashboard portability |
 
 ## 4. System Architecture
 
@@ -69,9 +74,7 @@ Elasticsearch stores the processed records in an index named:
 
 `server-logs`
 
-It provides search and aggregation capabilities for analyzing the dataset.
-
-The indexed records can be accessed through Elasticsearch APIs and Kibana Dev Tools.
+It provides search and aggregation capabilities for analyzing the dataset. The indexed records can be accessed through Elasticsearch APIs and Kibana Dev Tools.
 
 ### 4.4 Kibana Visualization
 
@@ -79,7 +82,7 @@ Kibana connects to Elasticsearch through a data view named `Server Logs`, using 
 
 The timestamp field `@timestamp` is configured as the time field.
 
-Kibana is used to explore records, execute queries, and create the analytics dashboard.
+Kibana is used to explore records, execute queries, and create the analytics dashboard. The saved dashboard configuration is exported to the project as an NDJSON file for portability and reuse.
 
 ## 5. Dataset Description
 
@@ -143,6 +146,26 @@ GET server-logs/_count
 ```
 
 **Result:** 5,000 records.
+
+### 6.5 Kibana Dashboard Export
+
+The dashboard is exported from Kibana Saved Objects and stored at:
+
+`dashboards/kibana_dashboard.ndjson`
+
+This NDJSON file contains the exported saved-object definitions for the **ELK Server Log Analytics Dashboard**, including the dashboard configuration and its related visualization objects.
+
+The file is included in the GitHub repository so the saved objects can be imported into a compatible Kibana environment.
+
+To import it:
+
+1. Open Kibana.
+2. Navigate to **Stack Management → Saved Objects**.
+3. Select **Import**.
+4. Choose `dashboards/kibana_dashboard.ndjson`.
+5. Complete the import.
+
+The export contains configuration and saved-object definitions; it does not contain the Elasticsearch log dataset itself. The Elasticsearch index and matching data view must be available for the dashboard panels to show the corresponding data.
 
 ## 7. Elasticsearch Query Analysis
 
@@ -266,11 +289,21 @@ It contains 11 visualizations.
 | 6 | HTTP Status Code Distribution | Shows the distribution of response codes |
 | 7 | Requests Over Time | Shows request trends over time |
 | 8 | Top 10 Client IP Addresses | Identifies high-traffic client IPs |
-| 9 | Top 10 Endpoints by Request Count | Identifies frequently accessed endpoints |
+| 9 | Top 10 Endpoints by Request Count | Identifies frequently accessed application routes |
 | 10 | Requests by HTTP Method | Compares HTTP methods |
 | 11 | Requests by Environment | Compares production and staging traffic |
 
 The dashboard provides a consolidated view of server activity and helps users explore traffic patterns and errors.
+
+### 8.1 Dashboard Export File
+
+The exported Kibana saved objects are maintained in:
+
+`dashboards/kibana_dashboard.ndjson`
+
+This file is version-controlled with the project and can be imported through Kibana Saved Objects. It allows the dashboard configuration to be transferred without manually recreating each panel.
+
+The export does not replace the underlying Elasticsearch data.
 
 ## 9. Key Results and Observations
 
@@ -295,7 +328,7 @@ The Elasticsearch analysis produced the following results:
 
 The response categories reconcile to the total dataset:
 
-3,158 + 127 + 1,155 + 560 = 5,000.
+**3,158 + 127 + 1,155 + 560 = 5,000.**
 
 ## 10. Project Directory Structure
 
@@ -312,6 +345,7 @@ ELK_Server_Log_Analytics/
 │   └── elasticsearch_queries.json
 │
 ├── dashboards/
+│   └── kibana_dashboard.ndjson
 │
 ├── documentation/
 │   └── project_report.md
@@ -321,6 +355,16 @@ ELK_Server_Log_Analytics/
 ├── requirements.txt
 └── README.md
 ```
+
+### Important Project Files
+
+- `generate_logs.py`: Generates the synthetic server log dataset.
+- `dataset/server_logs.json`: Contains the generated log records.
+- `logstash/logstash.conf`: Defines the ingestion and transformation pipeline.
+- `queries/elasticsearch_queries.json`: Contains reusable Elasticsearch queries.
+- `dashboards/kibana_dashboard.ndjson`: Contains the exported Kibana dashboard saved objects.
+- `documentation/project_report.md`: Contains this project report.
+- `docker-compose.yml`: Defines the ELK services.
 
 ## 11. Limitations
 
@@ -347,7 +391,7 @@ The ELK Server Log Analytics project demonstrates an end-to-end log analytics wo
 
 It provides practical experience in generating structured data, configuring ingestion pipelines, indexing records, writing Elasticsearch queries, and building interactive dashboards.
 
-The resulting dashboard helps summarize server activity, analyze HTTP responses, monitor response times, and identify traffic patterns.
+The resulting dashboard helps summarize server activity, analyze HTTP responses, monitor response times, and identify traffic patterns. The exported NDJSON saved objects make the dashboard configuration easier to share and import into another compatible Kibana environment.
 
 ---
 
@@ -355,4 +399,6 @@ The resulting dashboard helps summarize server activity, analyze HTTP responses,
 **Dataset Size:** 5,000 synthetic records  
 **ELK Version:** 8.17.4  
 **Primary Output:** Interactive Kibana dashboard  
+**Dashboard Export:** `dashboards/kibana_dashboard.ndjson`  
+**GitHub Repository:** [https://github.com/nausheenali02/ELK-Server-Log-Analytics](https://github.com/nausheenali02/ELK-Server-Log-Analytics)  
 **Status:** Local implementation and data verification completed

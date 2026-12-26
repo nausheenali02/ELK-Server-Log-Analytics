@@ -1,6 +1,9 @@
+
 # ELK Server Log Analytics
 
-A server log monitoring and analytics project built using the **ELK Stack (Elasticsearch, Logstash, and Kibana)**. It collects, processes, stores, and visualizes server log data through an interactive Kibana dashboard.
+**GitHub Repository:** [ELK Server Log Analytics](https://github.com/nausheenali02/ELK-Server-Log-Analytics)
+
+A server log monitoring and analytics project built using the ELK Stack (Elasticsearch, Logstash, and Kibana). It collects, processes, stores, and visualizes server log data through an interactive Kibana dashboard.
 
 ## Project Overview
 
@@ -16,7 +19,7 @@ The objective of this project is to analyze server activity and monitor importan
 - Requests by HTTP method
 - Requests by deployment environment
 
-The project uses a generated dataset of **5,000 synthetic server log records**.
+The project uses a generated dataset of 5,000 synthetic server log records.
 
 ## Technology Stack
 
@@ -27,7 +30,7 @@ The project uses a generated dataset of **5,000 synthetic server log records**.
 | Logstash 8.17.4 | Process and ingest log data |
 | Kibana 8.17.4 | Visualize and analyze logs |
 | Docker | Run the ELK services |
-| JSON | Store log records and Elasticsearch queries |
+| JSON / NDJSON | Store log records and exported Kibana objects |
 
 ## Project Structure
 
@@ -44,14 +47,33 @@ ELK_Server_Log_Analytics/
 │   └── elasticsearch_queries.json
 │
 ├── dashboards/
+│   └── kibana_dashboard.ndjson
 │
 ├── documentation/
+│   └── project_report.md
 │
 ├── docker-compose.yml
 ├── generate_logs.py
 ├── requirements.txt
 └── README.md
 ```
+
+## Dashboard Export
+
+The `dashboards/kibana_dashboard.ndjson` file contains the exported Kibana saved objects for the **ELK Server Log Analytics Dashboard**, including its dashboard configuration and related visualization objects.
+
+The NDJSON file allows the dashboard configuration to be imported into another compatible Kibana environment without manually recreating the visualizations.
+
+To import the dashboard:
+
+1. Open Kibana.
+2. Navigate to **Stack Management → Saved Objects**.
+3. Click **Import**.
+4. Select `dashboards/kibana_dashboard.ndjson`.
+5. Complete the import.
+6. Open the **ELK Server Log Analytics Dashboard**.
+
+**Note:** The export contains dashboard configuration and saved objects, not the Elasticsearch dataset itself. The Elasticsearch index and matching data view must be available for the visualizations to display data.
 
 ## System Architecture
 
@@ -103,9 +125,7 @@ The dataset contains the following fields:
 
 ## Kibana Dashboard
 
-The dashboard is named **ELK Server Log Analytics Dashboard**.
-
-It contains 11 visualizations:
+The dashboard is named **ELK Server Log Analytics Dashboard** and contains 11 visualizations:
 
 1. Total Requests
 2. Successful Requests (2xx)
@@ -118,6 +138,10 @@ It contains 11 visualizations:
 9. Top 10 Endpoints by Request Count
 10. Requests by HTTP Method
 11. Requests by Environment
+
+The exported dashboard configuration is available in:
+
+`dashboards/kibana_dashboard.ndjson`
 
 ## Key Analysis Results
 
@@ -136,7 +160,7 @@ The HTTP status code categories reconcile to the total of 5,000 records.
 
 ## Elasticsearch Queries
 
-The project includes reusable Elasticsearch queries in:
+Reusable Elasticsearch queries are available in:
 
 `queries/elasticsearch_queries.json`
 
@@ -163,14 +187,17 @@ They can be executed in **Kibana → Dev Tools → Console**.
 - Visual Studio Code (recommended)
 - A web browser
 
-### 1. Clone or Download the Project
+### 1. Clone the Repository
 
 ```bash
+<<<<<<< HEAD
 git clone https://github.com/nausheenali02/ELK-Server-Log-Analytics
 cd ELK_Server_Log_Analytics
+=======
+git clone https://github.com/nausheenali02/ELK-Server-Log-Analytics.git
+cd ELK-Server-Log-Analytics
+>>>>>>> 96288f8 (Update README and project report with dashboard export)
 ```
-
-If you already have the project locally, open its directory in Terminal.
 
 ### 2. Generate the Dataset
 
@@ -196,11 +223,7 @@ docker compose ps
 
 ### 5. Verify Elasticsearch
 
-Open:
-
-`http://localhost:9200`
-
-Or run:
+Open `http://localhost:9200` or run:
 
 ```bash
 curl http://localhost:9200
@@ -208,9 +231,7 @@ curl http://localhost:9200
 
 ### 6. Open Kibana
 
-Visit:
-
-`http://localhost:5601`
+Visit `http://localhost:5601`.
 
 Create or select the `server-logs*` data view using `@timestamp` as the time field.
 
@@ -221,6 +242,17 @@ curl "http://localhost:9200/server-logs/_count?pretty"
 ```
 
 The expected record count is 5,000.
+
+### 8. Import the Dashboard (if needed)
+
+1. Open Kibana.
+2. Navigate to **Stack Management → Saved Objects**.
+3. Select **Import**.
+4. Choose `dashboards/kibana_dashboard.ndjson`.
+5. Complete the import and resolve any overwrite prompt as appropriate.
+6. Open the **ELK Server Log Analytics Dashboard**.
+
+The Elasticsearch index and data view must exist for the dashboard visualizations to display data correctly.
 
 ## Useful Docker Commands
 
@@ -248,12 +280,6 @@ Stop services:
 docker compose down
 ```
 
-Stop services and remove containers:
-
-```bash
-docker compose down
-```
-
 The Elasticsearch data volume is retained when using the command above.
 
 ## Project Limitations
@@ -276,8 +302,4 @@ The Elasticsearch data volume is retained when using the command above.
 
 This project demonstrates how the ELK Stack can be used to ingest, process, store, and visualize server logs. It provides practical experience with Docker-based deployment, Elasticsearch queries, Logstash processing pipelines, and Kibana dashboards for server monitoring and analytics.
 
----
-
-**Project:** ELK Server Log Analytics  
-**Dataset:** 5,000 synthetic server log records  
-**Stack:** Elasticsearch, Logstash, Kibana, Python, Docker
+**Repository:** [ELK Server Log Analytics](https://github.com/nausheenali02/ELK-Server-Log-Analytics)
